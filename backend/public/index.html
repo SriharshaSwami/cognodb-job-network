@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Job Referral Network Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Google Font for premium feel -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Smart Job Referral Network</h1>
+            <p class="subtitle">CognoDB Graph Database Demonstration Interface</p>
+        </header>
+
+        <main>
+            <!-- Seeding section -->
+            <section class="card">
+                <h2>1. Setup & Seeding</h2>
+                <p>Populate the database with sample nodes (Users, Skills, Companies, Jobs) and relationships (HAS_SKILL, POSTED, REQUIRES, REFERS).</p>
+                <button id="btn-seed" class="btn primary-btn">Seed Database</button>
+            </section>
+
+            <!-- Matching section -->
+            <section class="card">
+                <h2>2. User-Job Match (Multi-Hop)</h2>
+                <p>Finds users who have the skills required by a specific job. Traversal path: <code>(User)-[HAS_SKILL]->(Skill)<-[REQUIRES]-(Job)</code>.</p>
+                <div class="input-group">
+                    <input type="text" id="input-job" placeholder="e.g. Backend Engineer" value="Backend Engineer">
+                    <button id="btn-match" class="btn">Find Matches</button>
+                </div>
+            </section>
+
+            <!-- Referral Path section -->
+            <section class="card">
+                <h2>3. Referral Path Finder (Variable-Length Path)</h2>
+                <p>Discovers referral connections between two users using shortest-path search.</p>
+                <div class="input-group-grid">
+                    <input type="text" id="input-from" placeholder="From User Name (e.g. Alice Dev)" value="Alice Dev">
+                    <input type="text" id="input-to" placeholder="To User Name (e.g. Charlie Manager)" value="Charlie Manager">
+                </div>
+                <button id="btn-referral" class="btn secondary-btn">Find Referral Path</button>
+            </section>
+
+            <!-- Result output section -->
+            <section class="card results-card">
+                <h2>Execution Results</h2>
+                <div id="results-loader" class="loader hidden"></div>
+                <pre id="results-display">JSON responses and logs will appear here...</pre>
+            </section>
+        </main>
+
+        <footer>
+            <p>Smart Job Referral Network Graph DB Demo &copy; 2026</p>
+        </footer>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
